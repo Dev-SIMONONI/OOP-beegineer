@@ -22,6 +22,25 @@ Example Usage:
 
 class Library:
      books =["Long_island", "Rich dad poor dad", "Murder mysteries"]
+     borrowed = {"solomon":"Basic Math"}
+     def Add(self, book_name):
+          available = True
+          for book in self.books:
+               if book == book_name:
+                    return f"{name} exists in the library already"
+          if available == True:
+               self.books.append(book_name)
+               return self.books
+
      
-     def add(self, name):
-          
+     def Borrow(self, name, book_name):
+          for book in self.books:
+               if book == book_name:
+                    self.borrowed[name]=book_name
+                    self.books.remove(book_name)
+                    
+                    return f"{name} borrowed {book_name} from the library"
+
+     def display(self):
+          return self.books
+lib = Library()
